@@ -6,8 +6,8 @@ from typing import Any
 
 
 LOSS_FRACTION = {
-    3: 0.5,  # DANGER
-    2: 0.2,  # WARNING
+    3: 0.5, 
+    2: 0.2, 
 }
 
 LEVEL_NAMES = {
@@ -19,7 +19,7 @@ LEVEL_NAMES = {
 
 
 def _normalise_level(level: int | str) -> int:
-    """Convert a risk level into its numeric representation."""
+
     if isinstance(level, str):
         try:
             return LEVEL_NAMES[level.upper()]
@@ -37,7 +37,6 @@ def value_at_risk(
     level: int | str,
     config: dict[str, Any],
 ) -> int:
-    """Estimate the monetary value at risk for a field."""
     numeric_level = _normalise_level(level)
 
     if numeric_level not in LOSS_FRACTION:
@@ -49,7 +48,6 @@ def value_at_risk(
 
     crop_config = config[crop]
 
-    # Support both nested and direct stage configuration.
     stage_config = crop_config.get("stages", crop_config)[stage]
 
     sensitivity = float(stage_config["sensitivity"])
@@ -66,7 +64,6 @@ def value_at_risk(
 
 
 def effort_units(field: dict[str, Any]) -> int:
-    """Calculate the labour units needed to protect a field."""
     area = float(field["area_acres"])
 
     if area < 0:
@@ -79,19 +76,11 @@ def plan_protection(
     fields_with_risk: list[dict[str, Any]],
     capacity: int,
 ) -> dict[str, list[dict[str, Any]]]:
-    """
-    Select fields using 0/1 knapsack DP.
-
-    Each field can either be protected completely or skipped.
-    The total effort cannot exceed available labour capacity.
-    """
     if capacity < 0:
         raise ValueError("Capacity cannot be negative.")
 
     if not isinstance(capacity, int):
         raise ValueError("Capacity must be an integer.")
-
-    # Only WARNING and DANGER fields compete for labour.
     candidates = []
 
     for item in fields_with_risk:
@@ -110,31 +99,24 @@ def plan_protection(
 
     n = len(candidates)
 
-    # dp[i][w] = maximum protected value using first i fields
-    # with a labour capacity of w.
     dp = [[0] * (capacity + 1) for _ in range(n + 1)]
 
-    # Build the DP table.
     for i in range(1, n + 1):
         item = candidates[i - 1]
         value = int(item["value_at_risk"])
         effort = int(item["effort"])
 
         for w in range(capacity + 1):
-            # Option 1: Skip the current field.
             dp[i][w] = dp[i - 1][w]
 
-            # Option 2: Protect the current field.
             if effort <= w:
                 include_value = (
                     value + dp[i - 1][w - effort]
                 )
 
-                # Strictly greater preserves the earlier solution on ties.
                 if include_value > dp[i][w]:
                     dp[i][w] = include_value
 
-    # Reconstruct the selected fields.
     protect = []
     skipped = []
     remaining_capacity = capacity
@@ -151,7 +133,6 @@ def plan_protection(
                 "reason": "not enough labour tonight",
             })
 
-    # Highest monetary value gets priority in the output.
     protect.sort(
         key=lambda item: item["value_at_risk"],
         reverse=True,
