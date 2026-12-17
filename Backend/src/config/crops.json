@@ -1,0 +1,147 @@
+{
+  "wheat": {
+    "value_per_acre": 25000,
+    "stages": {
+      "seedling": {
+        "damage_temp_c": -4,
+        "sensitivity": 0.5,
+        "actions": {
+          "en": "Give light irrigation in the evening.",
+          "hi": "शाम को हल्की सिंचाई करें।"
+        }
+      },
+      "vegetative": {
+        "damage_temp_c": -3,
+        "sensitivity": 0.4,
+        "actions": {
+          "en": "Give light irrigation in the evening.",
+          "hi": "शाम को हल्की सिंचाई करें।"
+        }
+      },
+      "flowering": {
+        "damage_temp_c": 0,
+        "sensitivity": 0.9,
+        "actions": {
+          "en": "Give light irrigation in the evening.",
+          "hi": "शाम को हल्की सिंचाई करें।"
+        }
+      }
+    }
+  },
+  "mustard": {
+    "value_per_acre": 22000,
+    "stages": {
+      "seedling": {
+        "damage_temp_c": -3,
+        "sensitivity": 0.5,
+        "actions": {
+          "en": "Give light irrigation in the evening.",
+          "hi": "शाम को हल्की सिंचाई करें।"
+        }
+      },
+      "vegetative": {
+        "damage_temp_c": -2,
+        "sensitivity": 0.4,
+        "actions": {
+          "en": "Give light irrigation in the evening.",
+          "hi": "शाम को हल्की सिंचाई करें।"
+        }
+      },
+      "flowering": {
+        "damage_temp_c": 0,
+        "sensitivity": 0.9,
+        "actions": {
+          "en": "Avoid water stress and monitor the crop.",
+          "hi": "फसल में पानी की कमी न होने दें और निगरानी करें।"
+        }
+      }
+    }
+  },
+  "potato": {
+    "value_per_acre": 30000,
+    "stages": {
+      "seedling": {
+        "damage_temp_c": 0,
+        "sensitivity": 0.5,
+        "actions": {
+          "en": "Give light irrigation in the evening.",
+          "hi": "शाम को हल्की सिंचाई करें।"
+        }
+      },
+      "vegetative": {
+        "damage_temp_c": -1,
+        "sensitivity": 0.4,
+        "actions": {
+          "en": "Give light irrigation in the evening.",
+          "hi": "शाम को हल्की सिंचाई करें।"
+        }
+      },
+      "flowering": {
+        "damage_temp_c": -1,
+        "sensitivity": 0.9,
+        "actions": {
+          "en": "Give light irrigation in the evening.",
+          "hi": "शाम को हल्की सिंचाई करें।"
+        }
+      }
+    }
+  },
+  "chickpea": {
+    "value_per_acre": 18000,
+    "stages": {
+      "seedling": {
+        "damage_temp_c": -2,
+        "sensitivity": 0.5,
+        "actions": {
+          "en": "Give light irrigation in the evening.",
+          "hi": "शाम को हल्की सिंचाई करें।"
+        }
+      },
+      "vegetative": {
+        "damage_temp_c": -1,
+        "sensitivity": 0.4,
+        "actions": {
+          "en": "Give light irrigation in the evening.",
+          "hi": "शाम को हल्की सिंचाई करें।"
+        }
+      },
+      "flowering": {
+        "damage_temp_c": 1,
+        "sensitivity": 0.9,
+        "actions": {
+          "en": "Protect flowers from frost where practical.",
+          "hi": "जहाँ संभव हो, फूलों को पाले से बचाएँ।"
+        }
+      }
+    }
+  },
+  "tomato": {
+    "value_per_acre": 45000,
+    "stages": {
+      "seedling": {
+        "damage_temp_c": 2,
+        "sensitivity": 0.5,
+        "actions": {
+          "en": "Cover the nursery with straw, cloth or suitable polythene before sunset.",
+          "hi": "सूरज डूबने से पहले नर्सरी को पुआल, कपड़े या उपयुक्त पॉलीथीन से ढकें।"
+        }
+      },
+      "vegetative": {
+        "damage_temp_c": 1,
+        "sensitivity": 0.4,
+        "actions": {
+          "en": "Cover young plants with cloth or suitable protective material.",
+          "hi": "छोटे पौधों को कपड़े या उपयुक्त सुरक्षा सामग्री से ढकें।"
+        }
+      },
+      "flowering": {
+        "damage_temp_c": 1,
+        "sensitivity": 0.9,
+        "actions": {
+          "en": "Protect plants with suitable covers before sunset.",
+          "hi": "सूरज डूबने से पहले पौधों को उपयुक्त आवरण से ढकें।"
+        }
+      }
+    }
+  }
+}
