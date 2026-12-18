@@ -5,7 +5,7 @@ Frost early-warning for small farmers in India.
 ## The problem
 One clear, cold night can damage a standing crop. Generic forecasts don't say
 which field is at risk, how sensitive the crop is at its growth stage, or what
-to do first. (Add one line about your family's farm here.)
+to do first. (As my father is also a farmer so i have some idea about how different temperature can affect the growth of a crop.)
 
 ## What it does
 - Reads the night forecast for each field (Open-Meteo)
