@@ -232,3 +232,34 @@ def save_alert(
         return item
     except Exception as exc:
         _handle_db_error("save alert", exc)
+        
+def list_farmers() -> list[dict[str, Any]]:
+    """Retrieve all registered farmers from DynamoDB."""
+    try:
+        table = _get_table("FARMERS_TABLE")
+        response = table.scan()
+        items = response.get("Items", [])
+
+        while "LastEvaluatedKey" in response:
+            response = table.scan(
+                ExclusiveStartKey=response["LastEvaluatedKey"]
+            )
+            items.extend(response.get("Items", []))
+
+        return from_dynamodb(items)
+
+    except Exception as exc:
+        _handle_db_error("list farmers", exc)
+
+
+def get_farmer_by_chat_id(
+    telegram_chat_id: str | int,
+) -> dict[str, Any] | None:
+    """Find a farmer using their linked Telegram chat ID."""
+    chat_id = str(telegram_chat_id)
+
+    for farmer in list_farmers():
+        if str(farmer.get("telegram_chat_id")) == chat_id:
+            return farmer
+
+    return None

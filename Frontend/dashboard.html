@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#174b35">
+  <title>Pala Alert | Farmer Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="dashboard.html">
+      <span class="brand-mark">❄</span>
+      <span>Pala Alert<small>Frost protection assistant</small></span>
+    </a>
+    <div class="header-right">
+      <span class="live-indicator">● Live dashboard</span>
+      <select id="languageSelect" aria-label="Choose language">
+        <option value="en">English</option>
+        <option value="hi">हिन्दी</option>
+      </select>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="welcome">
+      <div>
+        <p class="eyebrow">FARMER DASHBOARD</p>
+        <h1 id="greeting">Good evening</h1>
+        <p id="farmerLocation">Preparing your field report...</p>
+      </div>
+      <button class="refresh-btn" id="refreshBtn">↻ Refresh</button>
+    </section>
+
+    <div id="loading" class="notice">
+      <span class="spinner"></span>
+      Loading your farm and weather information...
+    </div>
+
+    <div id="errorBox" class="error-box hidden" role="alert"></div>
+
+    <section id="dashboardContent" class="hidden">
+
+      <!-- Tonight's Plan must remain the first information card. -->
+      <section class="plan-card">
+        <div class="plan-heading">
+          <div>
+            <p class="eyebrow light">YOUR FARM ACTION PLAN</p>
+            <h2>Tonight's Plan</h2>
+            <p id="planSubtitle">Based on the latest forecast</p>
+          </div>
+          <span class="plan-icon">🌙</span>
+        </div>
+        <div id="planContent">
+          <p>Reviewing field conditions...</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">WEATHER ASSESSMENT</p>
+            <h2>Current frost outlook</h2>
+          </div>
+          <span id="updatedAt" class="muted"></span>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card">
+            <span class="stat-icon">❄</span>
+            <p>Frost risk</p>
+            <h3 id="riskValue">—</h3>
+            <span id="riskDescription">Waiting for assessment</span>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon">🌡</span>
+            <p>Lowest forecast temperature</p>
+            <h3 id="temperatureValue">—</h3>
+            <span>Tonight's forecast</span>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon">🌾</span>
+            <p>Fields evaluated</p>
+            <h3 id="fieldsValue">—</h3>
+            <span>Registered fields</span>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon">🛡</span>
+            <p>Fields selected for protection</p>
+            <h3 id="protectedValue">—</h3>
+            <span>Based on available labour</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">YOUR LAND</p>
+            <h2>Registered fields</h2>
+          </div>
+        </div>
+        <div id="fieldsList" class="fields-list"></div>
+      </section>
+
+      <section class="demo-section">
+        <div class="demo-heading">
+          <div>
+            <span class="demo-tag">DEMO MODE</span>
+            <h2>Demo: simulated night</h2>
+            <p>Test how Pala Alert responds to different nighttime temperatures. These scenarios do not change the live forecast.</p>
+          </div>
+          <span class="demo-icon">🧪</span>
+        </div>
+
+        <div class="scenario-grid">
+          <button class="scenario safe" data-scenario="SAFE">
+            <span>☀️</span>
+            <strong>SAFE</strong>
+            <small>Normal conditions</small>
+          </button>
+          <button class="scenario watch" data-scenario="WATCH">
+            <span>🌥️</span>
+            <strong>WATCH</strong>
+            <small>Possible frost risk</small>
+          </button>
+          <button class="scenario danger" data-scenario="DANGER">
+            <span>🥶</span>
+            <strong>DANGER</strong>
+            <small>Severe cold conditions</small>
+          </button>
+        </div>
+
+        <button id="sendDemoAlertBtn" type="button"
+          style="width:100%;padding:14px;margin-top:14px;border:0;border-radius:10px;background:#9b2929;color:white;font-weight:700;cursor:pointer;">
+          ❄️ Send DANGER Alert to Telegram
+        </button>
+
+        <div id="simulationLoading" class="notice hidden">
+          <span class="spinner"></span> Running simulated assessment...
+        </div>
+        <div id="simulationResult" class="simulation-result hidden"></div>
+      </section>
+
+    </section>
+    <footer> Pala Alert · Helping farmers prepare for frost </footer>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

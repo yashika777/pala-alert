@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register | Pala Alert</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .registration { max-width: 680px; margin: 35px auto; padding: 24px; }
+    .registration h1 { color: #245c3b; }
+    .registration label { display: block; margin-top: 14px; font-weight: 600; }
+    .registration input, .registration select {
+      width: 100%; padding: 12px; margin-top: 6px;
+      border: 1px solid #ccc; border-radius: 8px; box-sizing: border-box;
+    }
+    .registration button {
+      margin-top: 18px; padding: 12px 20px; border: 0;
+      border-radius: 8px; background: #24633e; color: white;
+      cursor: pointer; font-weight: 600;
+    }
+    .registration button:disabled { opacity: .5; cursor: wait; }
+    .registration .section { background: white; padding: 20px; border-radius: 12px; margin-top: 20px; }
+    #message { margin-top: 16px; white-space: pre-wrap; }
+    .hidden { display: none; }
+    .hint { color: #666; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <main class="registration">
+    <h1>Pala Alert</h1>
+    <p>Register your farm to receive frost-risk information and protection recommendations.</p>
+
+    <section class="section" id="farmerSection">
+      <h2>Farmer registration</h2>
+      <form id="farmerForm">
+        <label for="farmerName">Farmer name</label>
+        <input id="farmerName" required maxlength="100" placeholder="Enter your name">
+
+        <label for="language">Preferred language</label>
+        <select id="language">
+          <option value="hi">Hindi</option>
+          <option value="en">English</option>
+        </select>
+
+        <label for="labour">Available labour units</label>
+        <input id="labour" type="number" min="0" max="100" value="3" required>
+
+        <button id="farmerSubmit" type="submit">Register farmer</button>
+      </form>
+    </section>
+
+    <section class="section hidden" id="fieldSection">
+      <h2>Register your first field</h2>
+      <p class="hint">Enter the location of the field, not your home address.</p>
+
+      <form id="fieldForm">
+        <label for="fieldName">Field name</label>
+        <input id="fieldName" required placeholder="e.g. North Wheat Field">
+
+        <label for="crop">Crop</label>
+        <select id="crop" required>
+          <option value="wheat">Wheat</option>
+          <option value="mustard">Mustard</option>
+          <option value="potato">Potato</option>
+          <option value="chickpea">Chickpea</option>
+          <option value="tomato">Tomato</option>
+        </select>
+
+        <label for="stage">Growth stage</label>
+        <select id="stage" required>
+          <option value="seedling">Seedling</option>
+          <option value="vegetative">Vegetative</option>
+          <option value="flowering">Flowering</option>
+        </select>
+
+        <label for="area">Field area (acres)</label>
+        <input id="area" type="number" min="0.01" step="0.01" required placeholder="e.g. 2">
+
+        <label for="lat">Field latitude</label>
+        <input id="lat" type="number" min="-90" max="90" step="any" required placeholder="e.g. 29.47787">
+
+        <label for="lon">Field longitude</label>
+        <input id="lon" type="number" min="-180" max="180" step="any" required placeholder="e.g. 75.23522">
+
+        <button type="button" id="locationBtn">Use my current location</button>
+
+        <label>
+          <input id="lowLying" type="checkbox" style="width:auto">
+          This field is in a low-lying area
+        </label>
+
+        <button id="fieldSubmit" type="submit">Save field and open dashboard</button>
+      </form>
+    </section>
+
+    <p id="message" role="status" aria-live="polite"></p>
+    <p><a href="dashboard.html">Open existing demo dashboard</a></p>
+  </main>
+
+  <script type="module" src="register.js"></script>
+</body>
+</html>
